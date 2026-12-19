@@ -1,0 +1,29 @@
+{
+  "scenario": "disk_full",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "storage",
+        "fault": "disk_full"
+      },
+      "next_step": "act",
+      "proposed_action": {
+        "action": "purge_tmp",
+        "kwargs": {
+          "service": "storage"
+        },
+        "evidence_sources": [
+          "metrics",
+          "logs",
+          "alerts"
+        ]
+      },
+      "confidence": "high",
+      "reason": "Storage disk usage at 98% with ENOSPC and orphaned /tmp logs.",
+      "unknowns": [
+        "Which upstream job left orphaned temp files."
+      ]
+    }
+  ]
+}

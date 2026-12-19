@@ -1,0 +1,29 @@
+{
+  "scenario": "dns_failure",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "gateway",
+        "fault": "dns_failure"
+      },
+      "next_step": "act",
+      "proposed_action": {
+        "action": "clear_cache",
+        "kwargs": {
+          "service": "gateway"
+        },
+        "evidence_sources": [
+          "metrics",
+          "logs",
+          "alerts"
+        ]
+      },
+      "confidence": "high",
+      "reason": "Gateway error rate 48% with stale cached NXDOMAIN DNS logs while api is healthy.",
+      "unknowns": [
+        "Upstream DNS TTL configuration."
+      ]
+    }
+  ]
+}

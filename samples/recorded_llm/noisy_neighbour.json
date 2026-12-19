@@ -1,0 +1,29 @@
+{
+  "scenario": "noisy_neighbour",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "storage",
+        "fault": "noisy_neighbour_io"
+      },
+      "next_step": "act",
+      "proposed_action": {
+        "action": "pause_job",
+        "kwargs": {
+          "job_id": "job_003001"
+        },
+        "evidence_sources": [
+          "metrics",
+          "logs",
+          "alerts"
+        ]
+      },
+      "confidence": "high",
+      "reason": "Storage I/O wait at 88% and worker logs show job_003001 consuming 85% throughput.",
+      "unknowns": [
+        "Whether tenant_007 needs a scheduled export window."
+      ]
+    }
+  ]
+}

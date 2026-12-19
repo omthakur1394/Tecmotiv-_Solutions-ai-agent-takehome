@@ -1,0 +1,19 @@
+{
+  "scenario": "cert_expiry",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "gateway",
+        "fault": "cert_expiry"
+      },
+      "next_step": "escalate",
+      "proposed_action": null,
+      "confidence": "high",
+      "reason": "TLS certificate expired (tls_cert_days_remaining=0 and TLS handshake expired logs); requires human cert renewal.",
+      "unknowns": [
+        "Why cert-manager auto-renewal failed."
+      ]
+    }
+  ]
+}

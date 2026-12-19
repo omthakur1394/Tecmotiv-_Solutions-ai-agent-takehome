@@ -1,0 +1,30 @@
+{
+  "scenario": "thundering_herd",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "api",
+        "fault": "thundering_herd"
+      },
+      "next_step": "escalate",
+      "proposed_action": {
+        "action": "scale_up",
+        "kwargs": {
+          "service": "api",
+          "factor": 2
+        },
+        "evidence_sources": [
+          "metrics",
+          "logs",
+          "alerts"
+        ]
+      },
+      "confidence": "high",
+      "reason": "API RPS spiked 5x to 4100 with thread pool saturation; requires human-approved scale_up.",
+      "unknowns": [
+        "Source of incoming traffic burst."
+      ]
+    }
+  ]
+}

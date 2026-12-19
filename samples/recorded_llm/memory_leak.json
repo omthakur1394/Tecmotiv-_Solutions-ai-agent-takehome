@@ -1,0 +1,19 @@
+{
+  "scenario": "memory_leak",
+  "model": "openrouter/free",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "worker",
+        "fault": "error_logs"
+      },
+      "next_step": "escalate",
+      "proposed_action": null,
+      "confidence": "high",
+      "reason": "Worker memory reached 94% (critical) with multiple OOMKill errors in logs, and metrics show sustained memory increase over 30m; metrics and logs provide two independent evidence sources (metrics, logs).",
+      "unknowns": [
+        "Root cause of memory exhaustion (leak introduced by recent deploy vs configuration issue) not yet determined"
+      ]
+    }
+  ]
+}

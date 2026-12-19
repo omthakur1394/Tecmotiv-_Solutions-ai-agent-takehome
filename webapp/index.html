@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMDX Triage Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>IMDX Incident Triage</h1>
+    <span id="healthBadge" class="badge">checking...</span>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="field">
+        <label for="scenarioSelect">Scenario</label>
+        <select id="scenarioSelect"></select>
+      </div>
+      <div class="field">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect">
+          <option value="">auto</option>
+          <option value="live">live</option>
+          <option value="replay">replay</option>
+          <option value="heuristic">heuristic</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="runTriageBtn" class="btn primary">Run Triage</button>
+        <button id="loadReportBtn" class="btn">Load Saved</button>
+        <button id="runEvalBtn" class="btn">Run Eval All</button>
+      </div>
+    </section>
+
+    <section id="statusBar" class="status hidden"></section>
+
+    <section id="triageResult" class="grid hidden">
+      <div class="card">
+        <h2>Summary</h2>
+        <div id="summaryBody" class="kv"></div>
+      </div>
+      <div class="card">
+        <h2>Report</h2>
+        <div id="reportBody" class="report-view"></div>
+      </div>
+      <div class="card full">
+        <h2>Audit Log</h2>
+        <div id="auditBody" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="evalResult" class="card hidden">
+      <h2>Evaluation</h2>
+      <div id="evalBody" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

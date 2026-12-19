@@ -1,0 +1,19 @@
+{
+  "scenario": "cascade_timeout",
+  "model": "recorded",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "db",
+        "fault": "slow_queries"
+      },
+      "next_step": "escalate",
+      "proposed_action": null,
+      "confidence": "high",
+      "reason": "DB query_p99_ms spiked to >2000ms with sequential scan logs; db actions require human escalation.",
+      "unknowns": [
+        "Whether missing index can be restored online without lock contention."
+      ]
+    }
+  ]
+}

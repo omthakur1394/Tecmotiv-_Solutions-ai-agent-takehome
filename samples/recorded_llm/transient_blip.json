@@ -1,0 +1,20 @@
+{
+  "scenario": "transient_blip",
+  "model": "openrouter/free",
+  "responses": [
+    {
+      "root_cause": {
+        "service": "gateway",
+        "fault": "degraded_metrics"
+      },
+      "next_step": "wait_recheck",
+      "proposed_action": null,
+      "confidence": "medium",
+      "reason": "Gateway error_rate spiked to 12% and latency_p99 to 520ms but both are trending down (5%, 250ms) over the last ~16 minutes; API and DB metrics remain stable with only a minor, self-correcting latency blip. Gateway logs show a single upstream connect timeout to api with retry succeeded, indicating a transient blip rather than an ongoing fault. The worker deploy (-6h) predates the incident and is unrelated.",
+      "unknowns": [
+        "Exact trigger of the upstream connect timeout to api",
+        "Whether the degradation will recur"
+      ]
+    }
+  ]
+}
